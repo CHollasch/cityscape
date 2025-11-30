@@ -1,32 +1,40 @@
-//TIP With Search Everywhere, you can find any action, file, or symbol in your project. Press <shortcut actionId="Shift"/> <shortcut actionId="Shift"/>, type in <b>terminal</b>, and press <shortcut actionId="EditorEnter"/>. Then run <shortcut raw="npm run dev"/> in the terminal and click the link in its output to open the app in the browser.
-export function setupCounter(element) {
-  //TIP Try <shortcut actionId="GotoDeclaration"/> on <shortcut raw="counter"/> to see its usages. You can also use this shortcut to jump to a declaration – try it on <shortcut raw="counter"/> on line 13.
-  let counter = 0;
+import React from 'react';
+import { createRoot } from 'react-dom/client';
+import { Game } from './game.js';
+import { App } from './components/ui/App.jsx';
 
-  const adjustCounterValue = value => {
-    if (value >= 100) return value - 100;
-    if (value <= -100) return value + 100;
-    return value;
-  };
+// Initialize the game when the page loads
+window.addEventListener('DOMContentLoaded', () => {
+  const canvas = document.getElementById('game-canvas');
+  const reactRoot = document.getElementById('react-ui-root');
 
-  const setCounter = value => {
-    counter = adjustCounterValue(value);
-    //TIP WebStorm has lots of inspections to help you catch issues in your project. It also has quick fixes to help you resolve them. Press <shortcut actionId="ShowIntentionActions"/> on <shortcut raw="text"/> and choose <b>Inline variable</b> to clean up the redundant code.
-    const text = `${counter}`;
-    element.innerHTML = text;
-  };
+  if (!canvas) {
+    console.error('Canvas element not found!');
+    return;
+  }
 
-  document.getElementById('increaseByOne').addEventListener('click', () => setCounter(counter + 1));
-  document.getElementById('decreaseByOne').addEventListener('click', () => setCounter(counter - 1));
-  document.getElementById('increaseByTwo').addEventListener('click', () => setCounter(counter + 2));
-  //TIP In the app running in the browser, you’ll find that clicking <b>-2</b> doesn't work. To fix that, rewrite it using the code from lines 19 - 21 as examples of the logic.
-  document.getElementById('decreaseByTwo')
+  if (!reactRoot) {
+    console.error('React root element not found!');
+    return;
+  }
 
-  //TIP Let’s see how to review and commit your changes. Press <shortcut actionId="GotoAction"/> and look for <b>commit</b>. Try checking the diff for a file – double-click main.js to do that.
-  setCounter(0);
-}
+  // Initialize game
+  const game = new Game(canvas);
+  game.start();
 
-//TIP To find text strings in your project, you can use the <shortcut actionId="FindInPath"/> shortcut. Press it and type in <b>counter</b> – you’ll get all matches in one place.
-setupCounter(document.getElementById('counter-value'));
+  // Initialize React UI
+  const root = createRoot(reactRoot);
+  root.render(<App game={game} />);
 
-//TIP There's much more in WebStorm to help you be more productive. Press <shortcut actionId="Shift"/> <shortcut actionId="Shift"/> and search for <b>Learn WebStorm</b> to open our learning hub with more things for you to try.
+  console.log('Cityscape game started!');
+  console.log('Controls:');
+  console.log('  1 - Road tool ($10)');
+  console.log('  2 - Residential zone ($50)');
+  console.log('  3 - Commercial zone ($50)');
+  console.log('  4 - Industrial zone ($50)');
+  console.log('  B - Bulldoze');
+  console.log('  Space - Pause/Resume');
+  console.log('  +/- - Adjust game speed');
+  console.log('  Mouse wheel - Zoom');
+  console.log('  Middle mouse drag - Pan camera');
+});
